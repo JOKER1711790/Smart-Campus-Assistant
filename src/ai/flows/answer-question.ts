@@ -39,6 +39,8 @@ const answerQuestionPrompt = ai.definePrompt({
 
   Use the provided document to answer the user's question. If the answer is not in the document, say that you cannot find the answer in the provided text.
 
+  Format your answer using Markdown for clarity and structure. Use headings, lists, and bold text where appropriate to make the information easy to digest.
+
   Question:
   {{{question}}}
 

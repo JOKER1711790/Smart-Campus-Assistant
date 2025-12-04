@@ -12,6 +12,7 @@ import { cn } from '@/lib/utils';
 import { BotIcon, Loader2, Mic, Send, User, UploadCloud } from 'lucide-react';
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { useDropzone } from 'react-dropzone';
+import ReactMarkdown from 'react-markdown';
 
 export default function ChatInterface() {
   const [messages, setMessages] = useState<Message[]>([
@@ -180,7 +181,13 @@ export default function ChatInterface() {
                       : 'rounded-bl-none bg-card shadow-sm'
                   )}
                 >
-                  <p className="whitespace-pre-wrap">{message.content}</p>
+                  {typeof message.content === 'string' && message.type === 'ai' ? (
+                    <div className="prose prose-sm dark:prose-invert max-w-none">
+                      <ReactMarkdown>{message.content}</ReactMarkdown>
+                    </div>
+                  ) : (
+                    <p className="whitespace-pre-wrap">{message.content}</p>
+                  )}
                 </div>
                 {message.type === 'user' && (
                   <Avatar className="h-9 w-9 border">

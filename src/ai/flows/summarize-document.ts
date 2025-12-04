@@ -14,7 +14,7 @@ const SummarizeDocumentInputSchema = z.object({
   documentDataUri: z
     .string()
     .describe(
-      "A document to be summarized, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
+      "A document to be summarized, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'"
     ),
 });
 export type SummarizeDocumentInput = z.infer<typeof SummarizeDocumentInputSchema>;
@@ -37,6 +37,8 @@ const summarizeDocumentPrompt = ai.definePrompt({
   prompt: `You are an expert at summarizing academic documents.
 
   Provide a concise summary of the key points, findings, and conclusions in the following document.
+  
+  Format the summary using Markdown. Use a main heading for the document title, and bullet points for the key takeaways.
 
   Document:
   {{media url=documentDataUri}}
