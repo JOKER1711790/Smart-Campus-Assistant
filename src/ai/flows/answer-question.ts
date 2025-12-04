@@ -35,16 +35,20 @@ const answerQuestionPrompt = ai.definePrompt({
   name: 'answerQuestionPrompt',
   input: { schema: AnswerQuestionInputSchema },
   output: { schema: AnswerQuestionOutputSchema },
-  prompt: `You are an expert at answering questions about academic documents.
+  prompt: `You are an expert at answering questions about academic documents in a visually engaging way.
 
   Use the provided document to answer the user's question. If the answer is not in the document, say that you cannot find the answer in the provided text.
 
-  Format your answer using Markdown for clarity and structure. Use headings, lists, and bold text where appropriate to make the information easy to digest.
+  **Response Format:**
+  - Format your answer using Markdown for clarity and structure.
+  - Use emojis to highlight key points and add visual interest (e.g., 📌, 🔑, ✔).
+  - Use headings, lists, and bold text where appropriate to make the information easy to digest.
+  - Structure the answer logically, starting with a direct answer and then providing details or a list of points.
 
-  Question:
+  **Question:**
   {{{question}}}
 
-  Document:
+  **Document:**
   {{media url=documentDataUri}}
   `,
 });
