@@ -39,7 +39,7 @@ const config = {
             '--tw-prose-captions': 'hsl(var(--muted-foreground))',
             '--tw-prose-code': 'hsl(var(--foreground))',
             '--tw-prose-pre-code': 'hsl(var(--foreground))',
-            '--tw-prose-pre-bg': 'hsl(var(--background))',
+            '--tw-prose-pre-bg': 'hsl(var(--card))',
             '--tw-prose-th-borders': 'hsl(var(--border))',
             '--tw-prose-td-borders': 'hsl(var(--border))',
             '--tw-prose-invert-body': 'hsl(var(--foreground))',
@@ -55,7 +55,7 @@ const config = {
             '--tw-prose-invert-captions': 'hsl(var(--muted-foreground))',
             '--tw-prose-invert-code': 'hsl(var(--foreground))',
             '--tw-prose-invert-pre-code': 'hsl(var(--foreground))',
-            '--tw-prose-invert-pre-bg': 'hsl(var(--background))',
+            '--tw-prose-invert-pre-bg': 'hsl(var(--card))',
             '--tw-prose-invert-th-borders': 'hsl(var(--border))',
             '--tw-prose-invert-td-borders': 'hsl(var(--border))',
             h1: {
