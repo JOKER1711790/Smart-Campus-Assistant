@@ -9,7 +9,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import type { Message } from '@/lib/types';
 import { cn } from '@/lib/utils';
-import { BotIcon, Loader2, Mic, Send, User, UploadCloud } from 'lucide-react';
+import { Loader2, Mic, Send, Sparkles, User, UploadCloud } from 'lucide-react';
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { useDropzone } from 'react-dropzone';
 import ReactMarkdown from 'react-markdown';
@@ -167,9 +167,9 @@ export default function ChatInterface() {
                 )}
               >
                 {message.type === 'ai' && (
-                  <Avatar className="h-9 w-9 border">
-                    <AvatarFallback>
-                      <BotIcon className="h-5 w-5 text-primary" />
+                  <Avatar className="h-8 w-8 border bg-primary text-primary-foreground">
+                    <AvatarFallback className="bg-transparent">
+                      <Sparkles className="h-5 w-5" />
                     </AvatarFallback>
                   </Avatar>
                 )}
@@ -178,7 +178,7 @@ export default function ChatInterface() {
                     'max-w-[85%] rounded-2xl p-4 text-sm',
                     message.type === 'user'
                       ? 'rounded-br-none bg-primary text-primary-foreground'
-                      : 'rounded-bl-none bg-card shadow-sm'
+                      : 'rounded-bl-none bg-ai-chat-bubble'
                   )}
                 >
                   {typeof message.content === 'string' && message.type === 'ai' ? (
@@ -190,7 +190,7 @@ export default function ChatInterface() {
                   )}
                 </div>
                 {message.type === 'user' && (
-                  <Avatar className="h-9 w-9 border">
+                  <Avatar className="h-8 w-8 border">
                     <AvatarFallback>
                       <User className="h-5 w-5" />
                     </AvatarFallback>
@@ -200,12 +200,12 @@ export default function ChatInterface() {
             ))}
             {isPending && (
               <div className="flex items-start gap-4">
-                <Avatar className="h-9 w-9 border">
-                  <AvatarFallback>
-                    <BotIcon className="h-5 w-5 text-primary" />
+                <Avatar className="h-8 w-8 border bg-primary text-primary-foreground">
+                  <AvatarFallback className="bg-transparent">
+                    <Sparkles className="h-5 w-5" />
                   </AvatarFallback>
                 </Avatar>
-                <div className="max-w-[85%] rounded-2xl rounded-bl-none bg-card p-4 text-sm shadow-sm">
+                <div className="max-w-[85%] rounded-2xl rounded-bl-none bg-ai-chat-bubble p-4 text-sm">
                   <Loader2 className="h-5 w-5 animate-spin text-primary" />
                 </div>
               </div>

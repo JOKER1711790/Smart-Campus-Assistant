@@ -24,6 +24,7 @@
     --input: 0 0% 100%;
     --ring: 231 48% 48%;
     --radius: 0.5rem;
+    --ai-chat-bubble: 220 13% 94%;
   }
   .dark {
     --background: 222 47% 11%;
@@ -45,6 +46,7 @@
     --border: 217 33% 22%;
     --input: 217 33% 17%;
     --ring: 231 48% 48%;
+    --ai-chat-bubble: 217 33% 14%;
   }
 }
 
