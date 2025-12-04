@@ -34,43 +34,52 @@ const summarizeDocumentPrompt = ai.definePrompt({
   name: 'summarizeDocumentPrompt',
   input: { schema: SummarizeDocumentInputSchema },
   output: { schema: SummarizeDocumentOutputSchema },
-  prompt: `You are an expert at creating beautiful and engaging summaries of academic documents.
+  prompt: `You are an expert at creating beautiful and engaging summaries of academic or professional documents.
 
-  Your response must be formatted using Markdown and include emojis to make it visually appealing.
+Your response must be formatted using Markdown and include emojis to make it visually appealing. Follow the structure and style of the example provided below.
 
-  **Summary Format:**
+**Summary Format & Style Guide:**
 
-  - **Main Title:** Start with a single relevant emoji followed by a concise, descriptive title for the document.
-  - **Introduction:** Write a brief introductory paragraph explaining the core concepts. Use emojis where appropriate. You can use bold to highlight key terms.
-  - **Key Sections:**
-      *   Use a numbered list for main points (e.g., 1., 2., 3.).
-      *   Each point must have a title that starts with an emoji and is formatted in **bold**. (e.g., 💧 **Precision Irrigation**).
-      *   Provide a short, descriptive paragraph for each point.
-      *   Follow up with a bulleted list (using ✔) to highlight benefits or key features. Each bullet point should be a complete, descriptive sentence.
-      *   Use **bold** text to emphasize important terms within paragraphs.
+1.  **Main Title**:
+    *   Start with a single, relevant emoji.
+    *   Follow with a concise, descriptive title for the document. The title should be on its own line.
 
-  **Example Output Structure:**
+2.  **Introduction/About Section**:
+    *   Create a section with a bolded heading like **About [Topic]** or **Introduction**.
+    *   Use bullet points (\`*\`) to list key introductory facts or background information.
+    *   End each bullet point with a relevant emoji.
+    *   Use **bold text** to highlight key terms within this section.
 
-  > 🌾 Introduction to Smart Agriculture Using IoT
-  >
-  > 📌 **What Is Smart Agriculture?**
-  >
-  > Smart Agriculture, also known as **Precision Farming**, is the innovative application of **Internet of Things (IoT)** technologies to revolutionize farming practices...
-  >
-  > 🔑 **Key Applications & Benefits**
-  >
-  > 1.  💧 **Precision Irrigation**
-  >
-  >     IoT-based systems use soil moisture data to optimize water usage, ensuring crops receive the precise amount of water at the ideal time.
-  >
-  >     ✔ **Water Conservation**: Prevents over-irrigation and significantly reduces water waste.
-  >     ✔ **Automated Control**: Systems intelligently turn irrigation on/off based on real-time soil levels and weather forecasts.
+3.  **Key Sections (The Core of the Summary)**:
+    *   Create distinct sections for the main topics of the document.
+    *   Each section must have a bolded heading (e.g., **The Role**, **Key Responsibilities**).
+    *   Under each heading, use bullet points (\`*\`) to detail the information.
+    *   Each bullet point should be a complete, descriptive sentence and end with a relevant emoji.
+    *   Use **bold text** to emphasize important keywords, dates, or concepts.
 
-  ---
+---
 
-  **Document to Summarize:**
-  {{media url=documentDataUri}}
-  `,
+**Example of Desired Output Structure:**
+
+> Here's an overview of the **Software Developer Intern** position at Ascentium:📌
+>
+> **About Ascentium**
+> *   Ascentium is a global leader in business services, empowering entrepreneurs with seamless incorporation, compliance, and fiduciary solutions. 🌐
+> *   They utilize a tech-first approach with cloud-native stacks, AI automation, and data-driven platforms. 🚀
+>
+> **The Role: Software Developer Intern (Chennai, India)**
+> *   This is a 1-year internship starting in **January 2026** with a competitive stipend. 🗓️💰
+> *   The role involves collaborative innovation, impacting client portals, compliance automations, and visa workflows. 🤝
+>
+> **Key Responsibilities**
+> *   **Full-stack development:** Collaborate using polyglot tools (.Net/NodeJS/Python for backend, React/Next.js for UIs) to enhance a global platform. 🛠️
+> *   **Integration:** Work with Azure, Docker, Kubernetes, and GraphQL to optimize data flows. 🔗
+
+---
+
+**Document to Summarize:**
+{{media url=documentDataUri}}
+`,
 });
 
 const summarizeDocumentFlow = ai.defineFlow(

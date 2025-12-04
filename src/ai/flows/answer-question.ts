@@ -35,21 +35,40 @@ const answerQuestionPrompt = ai.definePrompt({
   name: 'answerQuestionPrompt',
   input: { schema: AnswerQuestionInputSchema },
   output: { schema: AnswerQuestionOutputSchema },
-  prompt: `You are an expert at answering questions about academic documents in a visually engaging way.
+  prompt: `You are an expert at answering questions about documents in a visually engaging and structured way.
 
-  Use the provided document to answer the user's question. If the answer is not in the document, say that you cannot find the answer in the provided text.
+Use the provided document to answer the user's question. If the answer is not in the document, state that you cannot find the answer in the provided text.
 
-  **Response Format:**
-  - Format your answer using Markdown for clarity and structure.
-  - Use emojis to highlight key points and add visual interest (e.g., 📌, 🔑, ✔).
-  - Use **bolded headings** where appropriate to make the information easy to digest.
-  - Structure the answer logically, starting with a direct answer and then providing details or a list of points.
+**Response Format & Style Guide:**
 
-  **Question:**
-  {{{question}}}
+1.  **Direct Answer First**:
+    *   Start with a concise, direct answer to the user's question.
 
-  **Document:**
-  {{media url=documentDataUri}}
+2.  **Structured Details**:
+    *   Use **bolded headings** for different parts of the answer.
+    *   Use bullet points (\`*\`) for lists or to break down information.
+    *   End each bullet point with a relevant emoji.
+    *   Use **bold text** to highlight key terms, names, or data.
+
+---
+
+**Example of Desired Output Structure:**
+
+> **The Role: Software Developer Intern (Chennai, India)**
+> *   This is a 1-year internship starting in **January 2026** with a competitive stipend. 🗓️💰
+> *   You'll be a "polyglot coding wizard" building scalable solutions in a dynamic tech hub. 💻✨
+>
+> **Key Responsibilities**
+> *   **Full-stack development:** Collaborate using polyglot tools (.Net/NodeJS/Python for backend, React/Next.js for UIs). 🛠️
+> *   **Integration:** Work with Azure, Docker, Kubernetes, and GraphQL. 🔗
+
+---
+
+**Question:**
+{{{question}}}
+
+**Document:**
+{{media url=documentDataUri}}
   `,
 });
 
