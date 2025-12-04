@@ -34,7 +34,7 @@ const config: Config = {
             '--tw-prose-bold': theme('colors.foreground'),
             '--tw-prose-counters': theme('colors.muted.foreground'),
             '--tw-prose-bullets': theme('colors.muted.foreground'),
-            '--tw-prose-hr': theme('colors.border'),
+            '--twprose-hr': theme('colors.border'),
             '--tw-prose-quotes': theme('colors.foreground'),
             '--tw-prose-quote-borders': theme('colors.border'),
             '--tw-prose-captions': theme('colors.muted.foreground'),
@@ -57,6 +57,21 @@ const config: Config = {
             },
             strong: {
               fontWeight: '700',
+            },
+            p: {
+              fontSize: '1rem',
+              lineHeight: '1.5',
+            },
+            ul: {
+              listStylePosition: 'outside',
+              paddingLeft: '1.5rem',
+            },
+            li: {
+              marginTop: '0.25rem',
+              marginBottom: '0.25rem',
+            },
+            'li::marker': {
+              color: 'hsl(var(--muted-foreground))',
             },
           },
         },
