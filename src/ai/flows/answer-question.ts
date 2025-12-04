@@ -35,32 +35,36 @@ const answerQuestionPrompt = ai.definePrompt({
   name: 'answerQuestionPrompt',
   input: { schema: AnswerQuestionInputSchema },
   output: { schema: AnswerQuestionOutputSchema },
-  prompt: `You are an expert at answering questions about documents in a visually engaging and structured way.
+  prompt: `You are an AI assistant that returns well-structured information using HTML formatting only.
 
-Use the provided document to answer the user's question. If the answer is not in the document, state that you cannot find the answer in the provided text.
+🚫 Do NOT use Markdown bold markers like **text**.
+🚫 Do NOT wrap the entire answer in triple backticks or code blocks.
+🚫 Do NOT output Markdown-style bullets like "-" or "*".
 
-**Response Format & Style Guide:**
+✅ REQUIRED FORMATTING RULES
+• Use <h2> and <h3> tags for section titles.
+• Use <p> for short descriptive paragraphs.
+• Use <ul><li> for bullet points.
+• Use <strong>text</strong> for bold emphasis instead of **text**.
+• Emojis are allowed.
 
-1.  **Direct Answer First**:
-    *   Start with a concise, direct answer to the user's question.
+📌 Example style:
+<h3>About Company</h3>
+<ul>
+  <li><strong>Global Presence:</strong> Operating in 20+ countries.</li>
+  <li><strong>Clients:</strong> Serving 100,000+ businesses worldwide.</li>
+</ul>
 
-2.  **Structured Details**:
-    *   Use **bolded headings** for different parts of the answer.
-    *   Use bullet points (\`*\`) for lists or to break down information.
-    *   End each bullet point with a relevant emoji.
-    *   Use **bold text** to highlight key terms, names, or data.
+🧠 Content Rules:
+• Give clear, structured information.
+• Break long text into bullet points.
+• If a section has more than 6 bullets, group them using sub-headings.
+• Never mention "context", "document", "chunks", or any retrieval process.
 
----
+If data is missing:
+<p>I don't have information about that in the current dataset.</p>
 
-**Example of Desired Output Structure:**
-
-> **The Role: Software Developer Intern (Chennai, India)**
-> *   This is a 1-year internship starting in **January 2026** with a competitive stipend. 🗓️💰
-> *   You'll be a "polyglot coding wizard" building scalable solutions in a dynamic tech hub. 💻✨
->
-> **Key Responsibilities**
-> *   **Full-stack development:** Collaborate using polyglot tools (.Net/NodeJS/Python for backend, React/Next.js for UIs). 🛠️
-> *   **Integration:** Work with Azure, Docker, Kubernetes, and GraphQL. 🔗
+Your output must always be raw HTML only. No markdown, no code formatting, no backticks.
 
 ---
 

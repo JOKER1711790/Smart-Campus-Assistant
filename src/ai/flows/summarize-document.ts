@@ -34,49 +34,41 @@ const summarizeDocumentPrompt = ai.definePrompt({
   name: 'summarizeDocumentPrompt',
   input: { schema: SummarizeDocumentInputSchema },
   output: { schema: SummarizeDocumentOutputSchema },
-  prompt: `You are an expert at creating beautiful and engaging summaries of academic or professional documents.
+  prompt: `You are an AI assistant that returns well-structured information using HTML formatting only.
 
-Your response must be formatted using Markdown and include emojis to make it visually appealing. Follow the structure and style of the example provided below.
+🚫 Do NOT use Markdown bold markers like **text**.
+🚫 Do NOT wrap the entire answer in triple backticks or code blocks.
+🚫 Do NOT output Markdown-style bullets like "-" or "*".
 
-**Summary Format & Style Guide:**
+✅ REQUIRED FORMATTING RULES
+• Use <h2> and <h3> tags for section titles.
+• Use <p> for short descriptive paragraphs.
+• Use <ul><li> for bullet points.
+• Use <strong>text</strong> for bold emphasis instead of **text**.
+• Emojis are allowed.
 
-1.  **Main Title**:
-    *   Start with a single, relevant emoji.
-    *   Follow with a concise, descriptive title for the document. The title should be on its own line.
+📌 Example style:
+<h2>🚀 Ascentium Internship Overview</h2>
+<p>Here is an overview of the Software Developer Intern position at Ascentium.</p>
+<h3>About Ascentium</h3>
+<ul>
+  <li><strong>Global Leader:</strong> A top provider of business services, helping entrepreneurs with incorporation and compliance. 🌐</li>
+  <li><strong>Tech-First:</strong> Utilizes cloud-native stacks, AI automation, and data-driven platforms. 🚀</li>
+</ul>
 
-2.  **Introduction/About Section**:
-    *   Create a section with a bolded heading like **About [Topic]** or **Introduction**.
-    *   Use bullet points (\`*\`) to list key introductory facts or background information.
-    *   End each bullet point with a relevant emoji.
-    *   Use **bold text** to highlight key terms within this section.
+🧠 Content Rules:
+• Create a beautiful and engaging summary of the provided document.
+• Give clear, structured information.
+• Break long text into bullet points.
+• If a section has more than 6 bullets, group them using sub-headings.
+• Never mention "context", "document", "chunks", or any retrieval process.
 
-3.  **Key Sections (The Core of the Summary)**:
-    *   Create distinct sections for the main topics of the document.
-    *   Each section must have a bolded heading (e.g., **The Role**, **Key Responsibilities**).
-    *   Under each heading, use bullet points (\`*\`) to detail the information.
-    *   Each bullet point should be a complete, descriptive sentence and end with a relevant emoji.
-    *   Use **bold text** to emphasize important keywords, dates, or concepts.
+If data is missing:
+<p>I was unable to generate a summary for the provided document.</p>
 
----
-
-**Example of Desired Output Structure:**
-
-> Here's an overview of the **Software Developer Intern** position at Ascentium:📌
->
-> **About Ascentium**
-> *   Ascentium is a global leader in business services, empowering entrepreneurs with seamless incorporation, compliance, and fiduciary solutions. 🌐
-> *   They utilize a tech-first approach with cloud-native stacks, AI automation, and data-driven platforms. 🚀
->
-> **The Role: Software Developer Intern (Chennai, India)**
-> *   This is a 1-year internship starting in **January 2026** with a competitive stipend. 🗓️💰
-> *   The role involves collaborative innovation, impacting client portals, compliance automations, and visa workflows. 🤝
->
-> **Key Responsibilities**
-> *   **Full-stack development:** Collaborate using polyglot tools (.Net/NodeJS/Python for backend, React/Next.js for UIs) to enhance a global platform. 🛠️
-> *   **Integration:** Work with Azure, Docker, Kubernetes, and GraphQL to optimize data flows. 🔗
+Your output must always be raw HTML only. No markdown, no code formatting, no backticks.
 
 ---
-
 **Document to Summarize:**
 {{media url=documentDataUri}}
 `,

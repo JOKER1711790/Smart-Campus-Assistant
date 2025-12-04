@@ -16,7 +16,6 @@ import {
 } from 'lucide-react';
 import React, { useCallback, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
-import ReactMarkdown from 'react-markdown';
 import { useFile } from '@/hooks/use-file-provider';
 
 export default function FileUpload() {
@@ -151,9 +150,10 @@ export default function FileUpload() {
               </CardHeader>
               <CardContent>
                 <ScrollArea className="h-[calc(100vh-22rem)]">
-                  <div className="prose prose-sm dark:prose-invert max-w-none pr-4">
-                    <ReactMarkdown>{summary.content as string}</ReactMarkdown>
-                  </div>
+                  <div
+                    className="prose prose-sm dark:prose-invert max-w-none pr-4"
+                    dangerouslySetInnerHTML={{ __html: summary.content as string }}
+                  />
                 </ScrollArea>
               </CardContent>
             </Card>

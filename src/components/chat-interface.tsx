@@ -11,7 +11,6 @@ import type { Message } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { Loader2, Mic, Send, Sparkles, User } from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react';
-import ReactMarkdown from 'react-markdown';
 import { useFile } from '@/hooks/use-file-provider';
 
 export default function ChatInterface() {
@@ -145,9 +144,10 @@ export default function ChatInterface() {
                 >
                   {typeof message.content === 'string' &&
                   message.type === 'ai' ? (
-                    <div className="prose prose-sm dark:prose-invert max-w-none">
-                      <ReactMarkdown>{message.content}</ReactMarkdown>
-                    </div>
+                    <div
+                      className="prose prose-sm dark:prose-invert max-w-none"
+                      dangerouslySetInnerHTML={{ __html: message.content }}
+                    />
                   ) : (
                     <p className="whitespace-pre-wrap">{message.content}</p>
                   )}
