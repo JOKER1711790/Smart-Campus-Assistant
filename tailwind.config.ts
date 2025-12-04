@@ -67,6 +67,9 @@ const config = {
             h3: {
               fontWeight: '600',
             },
+            strong: {
+              fontWeight: '600',
+            },
             a: {
               textDecoration: 'none',
               '&:hover': {
