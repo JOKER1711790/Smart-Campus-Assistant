@@ -1,6 +1,6 @@
 'use client';
 
-import { getSummary, sendMessage } from '@/app/actions';
+import { sendMessage } from '@/app/actions';
 import { CampusLogo } from '@/components/campus-logo';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -9,9 +9,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import type { Message } from '@/lib/types';
 import { cn } from '@/lib/utils';
-import { Loader2, Mic, Send, Sparkles, User, UploadCloud } from 'lucide-react';
-import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { useDropzone } from 'react-dropzone';
+import { Loader2, Mic, Send, Sparkles, User } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 
 export default function ChatInterface() {
@@ -20,12 +19,11 @@ export default function ChatInterface() {
       id: 'welcome',
       type: 'ai',
       content:
-        'Hello! Upload your course materials (PDF, DOCX, PPTX) and I can summarize them or answer your questions.',
+        'Hello! How can I help you today? You can ask me about bus schedules, upcoming events, and more.',
     },
   ]);
   const [input, setInput] = useState('');
   const [isPending, setIsPending] = useState(false);
-  const [documentDataUri, setDocumentDataUri] = useState<string | undefined>();
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const { toast } = useToast();
@@ -61,7 +59,7 @@ export default function ChatInterface() {
     setMessages(prev => [...prev, userMessage]);
     scrollToBottom();
 
-    const aiResponse = await sendMessage(query, documentDataUri);
+    const aiResponse = await sendMessage(query);
 
     const aiMessage: Message = {
       id: crypto.randomUUID(),
@@ -87,68 +85,17 @@ export default function ChatInterface() {
     handleSendMessage(input);
   };
 
-  const onDrop = useCallback(async (acceptedFiles: File[]) => {
-    const file = acceptedFiles[0];
-    if (!file) return;
-
-    setIsPending(true);
-    setMessages([]); // Clear messages on new file upload
-    const userMessage: Message = {
-      id: crypto.randomUUID(),
-      type: 'user',
-      content: `Please summarize this file: ${file.name}`,
-    };
-    setMessages(prev => [...prev, userMessage]);
-    scrollToBottom();
-
-    const reader = new FileReader();
-    reader.onload = async () => {
-      const fileDataUri = reader.result as string;
-      setDocumentDataUri(fileDataUri);
-      const aiResponse = await getSummary(fileDataUri);
-
-      const aiMessage: Message = {
-        id: crypto.randomUUID(),
-        type: aiResponse.type === 'error' ? 'ai' : aiResponse.type,
-        content: aiResponse.content,
-      };
-
-      if (aiResponse.type === 'error') {
-        toast({
-          variant: 'destructive',
-          title: 'Error',
-          description: aiResponse.content,
-        });
-      }
-
-      setMessages(prev => [...prev, aiMessage]);
-      setIsPending(false);
-      inputRef.current?.focus();
-    };
-    reader.onerror = () => {
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: 'Failed to read the file.',
-      });
-      setIsPending(false);
-    };
-    reader.readAsDataURL(file);
-  }, [toast]);
-
-  const { getRootProps, getInputProps, isDragActive } = useDropzone({
-    onDrop,
-    accept: {
-      'application/pdf': ['.pdf'],
-      'application/vnd.openxmlformats-officedocument.wordprocessingml.document': [
-        '.docx',
-      ],
-      'application/vnd.openxmlformats-officedocument.presentationml.presentation': [
-        '.pptx',
-      ],
+  const quickActions = [
+    {
+      label: 'Find a faculty member',
+      query: 'Who is the head of the History department?',
     },
-    multiple: false,
-  });
+    {
+      label: 'Summarize campus events',
+      query: 'What events are happening on campus this week?',
+    },
+    { label: 'Check bus schedule', query: 'When is the next Campus Loop bus?' },
+  ];
 
   return (
     <div className="flex h-screen w-full flex-col bg-background">
@@ -181,7 +128,8 @@ export default function ChatInterface() {
                       : 'rounded-bl-none bg-ai-chat-bubble'
                   )}
                 >
-                  {typeof message.content === 'string' && message.type === 'ai' ? (
+                  {typeof message.content === 'string' &&
+                  message.type === 'ai' ? (
                     <div className="prose prose-sm dark:prose-invert max-w-none">
                       <ReactMarkdown>{message.content}</ReactMarkdown>
                     </div>
@@ -215,22 +163,19 @@ export default function ChatInterface() {
       </main>
       <footer className="shrink-0 border-t bg-transparent">
         <div className="container mx-auto max-w-3xl p-4">
-          <div
-            {...getRootProps()}
-            className={cn(
-              'mb-4 cursor-pointer rounded-lg border-2 border-dashed border-primary/50 p-6 text-center transition-colors hover:border-primary',
-              isDragActive && 'border-primary bg-primary/10'
-            )}
-          >
-            <input {...getInputProps()} />
-            <UploadCloud className="mx-auto h-8 w-8 text-primary/80" />
-            {isDragActive ? (
-              <p className="mt-2 text-sm text-primary">Drop the file here!</p>
-            ) : (
-              <p className="mt-2 text-sm text-muted-foreground">
-                Drag & drop a document here, or click to select a file
-              </p>
-            )}
+          <div className="mb-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
+            {quickActions.map(action => (
+              <Button
+                key={action.label}
+                variant="outline"
+                size="sm"
+                className="h-auto justify-start py-2 text-left text-xs"
+                onClick={() => handleSendMessage(action.query)}
+                disabled={isPending}
+              >
+                {action.label}
+              </Button>
+            ))}
           </div>
           <form
             onSubmit={handleFormSubmit}
@@ -246,7 +191,7 @@ export default function ChatInterface() {
                   handleFormSubmit(e);
                 }
               }}
-              placeholder="Ask a question about your document..."
+              placeholder="Ask a question about the campus..."
               className="min-h-12 max-h-48 flex-1 resize-none rounded-2xl bg-card p-3 pr-24 shadow-sm"
               disabled={isPending}
             />

@@ -1,6 +1,8 @@
-import type { Config } from 'tailwindcss';
+import type { Config } from 'tailwindcss'
+import typography from '@tailwindcss/typography'
+import animate from 'tailwindcss-animate'
 
-const config = {
+const config: Config = {
   darkMode: ['class'],
   content: [
     './pages/**/*.{ts,tsx}',
@@ -23,24 +25,43 @@ const config = {
         headline: ['Space Grotesk', 'sans-serif'],
         code: ['monospace'],
       },
-      typography: {
+      typography: ({ theme }: { theme: any }) => ({
         DEFAULT: {
           css: {
+            '--tw-prose-body': theme('colors.foreground'),
+            '--tw-prose-headings': theme('colors.foreground'),
+            '--tw-prose-lead': theme('colors.foreground'),
+            '--tw-prose-links': theme('colors.primary.DEFAULT'),
+            '--tw-prose-bold': theme('colors.foreground'),
+            '--tw-prose-counters': theme('colors.muted.foreground'),
+            '--tw-prose-bullets': theme('colors.muted.foreground'),
+            '--tw-prose-hr': theme('colors.border'),
+            '--tw-prose-quotes': theme('colors.foreground'),
+            '--tw-prose-quote-borders': theme('colors.border'),
+            '--tw-prose-captions': theme('colors.muted.foreground'),
+            '--tw-prose-code': theme('colors.foreground'),
+            '--tw-prose-pre-code': theme('colors.foreground'),
+            '--tw-prose-pre-bg': theme('colors.muted.DEFAULT'),
+            '--tw-prose-th-borders': theme('colors.border'),
+            '--tw-prose-td-borders': theme('colors.border'),
             h1: {
               fontWeight: '700',
+              fontFamily: theme('fontFamily.headline').join(', '),
             },
             h2: {
               fontWeight: '700',
+              fontFamily: theme('fontFamily.headline').join(', '),
             },
             h3: {
               fontWeight: '700',
+              fontFamily: theme('fontFamily.headline').join(', '),
             },
             strong: {
               fontWeight: '700',
             },
           },
         },
-      },
+      }),
       colors: {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
@@ -98,7 +119,7 @@ const config = {
       },
     },
   },
-  plugins: [require('tailwindcss-animate'), require('@tailwindcss/typography')],
-} satisfies Config;
+  plugins: [animate, typography],
+}
 
-export default config;
+export default config
