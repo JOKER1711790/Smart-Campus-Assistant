@@ -1,6 +1,6 @@
 'use server';
 
-import { summarizeDocument } from '@/ai/flows';
+import { summarizeDocument, answerQuestion } from '@/ai/flows';
 import type { AIMessage } from '@/lib/types';
 
 export async function getSummary(
@@ -26,20 +26,33 @@ export async function getSummary(
 }
 
 export async function sendMessage(
-  message: string
+  message: string,
+  documentDataUri?: string
 ): Promise<Omit<AIMessage, 'id'>> {
   if (!message || message.trim().length === 0) {
     return { type: 'error', content: 'Message cannot be empty.' };
   }
 
-  // Placeholder for Q&A functionality
-  return new Promise(resolve => {
-    setTimeout(() => {
-      resolve({
-        type: 'text',
-        content:
-          "I'm ready to answer questions about your documents once you upload them!",
-      });
-    }, 1000);
-  });
+  if (!documentDataUri) {
+    return {
+      type: 'text',
+      content:
+        "I'm ready to answer questions about your documents once you upload them!",
+    };
+  }
+
+  try {
+    const result = await answerQuestion({
+      documentDataUri,
+      question: message,
+    });
+    return { type: 'text', content: result.answer };
+  } catch (error) {
+    console.error('AI Error:', error);
+    return {
+      type: 'error',
+      content:
+        'An error occurred while answering the question. Please try again.',
+    };
+  }
 }

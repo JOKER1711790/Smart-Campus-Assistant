@@ -24,6 +24,7 @@ export default function ChatInterface() {
   ]);
   const [input, setInput] = useState('');
   const [isPending, setIsPending] = useState(false);
+  const [documentDataUri, setDocumentDataUri] = useState<string | undefined>();
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const { toast } = useToast();
@@ -59,7 +60,7 @@ export default function ChatInterface() {
     setMessages(prev => [...prev, userMessage]);
     scrollToBottom();
 
-    const aiResponse = await sendMessage(query);
+    const aiResponse = await sendMessage(query, documentDataUri);
 
     const aiMessage: Message = {
       id: crypto.randomUUID(),
@@ -90,6 +91,7 @@ export default function ChatInterface() {
     if (!file) return;
 
     setIsPending(true);
+    setMessages([]); // Clear messages on new file upload
     const userMessage: Message = {
       id: crypto.randomUUID(),
       type: 'user',
@@ -101,6 +103,7 @@ export default function ChatInterface() {
     const reader = new FileReader();
     reader.onload = async () => {
       const fileDataUri = reader.result as string;
+      setDocumentDataUri(fileDataUri);
       const aiResponse = await getSummary(fileDataUri);
 
       const aiMessage: Message = {
