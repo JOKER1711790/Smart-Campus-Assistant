@@ -1,0 +1,27 @@
+
+[
+  {
+    "route": "Campus Loop A (Clockwise)",
+    "stops": ["Student Union", "Library", "Science Complex", "North Dorms", "Stadium"],
+    "frequency": "Every 15 minutes",
+    "hours": "7:00 AM - 10:00 PM, Mon-Fri"
+  },
+  {
+    "route": "Campus Loop B (Counter-Clockwise)",
+    "stops": ["Student Union", "Arts Building", "Sports Center", "South Dorms", "Health Clinic"],
+    "frequency": "Every 15 minutes",
+    "hours": "7:00 AM - 10:00 PM, Mon-Fri"
+  },
+  {
+    "route": "Downtown Express",
+    "stops": ["Student Union", "Downtown Transit Center"],
+    "frequency": "Every 30 minutes",
+    "hours": "9:00 AM - 11:00 PM, Mon-Sat"
+  },
+  {
+    "route": "Weekend Shopper",
+    "stops": ["Student Union", "West-Side Mall", "Grocery Plaza"],
+    "frequency": "Every hour",
+    "hours": "10:00 AM - 6:00 PM, Sat-Sun"
+  }
+]

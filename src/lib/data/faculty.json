@@ -1,0 +1,42 @@
+
+[
+  {
+    "id": "fac1",
+    "name": "Dr. Evelyn Reed",
+    "title": "Professor",
+    "department": "Computer Science",
+    "email": "e.reed@university.edu",
+    "phone": "555-0101",
+    "office": "Tech Building, Room 304",
+    "avatar": "4"
+  },
+  {
+    "id": "fac2",
+    "name": "Dr. Samuel Chen",
+    "title": "Associate Professor",
+    "department": "Physics",
+    "email": "s.chen@university.edu",
+    "phone": "555-0102",
+    "office": "Science Complex, Room 212",
+    "avatar": "5"
+  },
+  {
+    "id": "fac3",
+    "name": "Dr. Maria Garcia",
+    "title": "Department Head",
+    "department": "History",
+    "email": "m.garcia@university.edu",
+    "phone": "555-0103",
+    "office": "Arts Building, Room 101",
+    "avatar": "6"
+  },
+  {
+    "id": "fac4",
+    "name": "Dr. Ben Carter",
+    "title": "Lecturer",
+    "department": "Mathematics",
+    "email": "b.carter@university.edu",
+    "phone": "555-0104",
+    "office": "Math Building, Room 410"
+  }
+]

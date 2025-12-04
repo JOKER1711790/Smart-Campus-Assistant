@@ -1,0 +1,30 @@
+
+[
+  {
+    "id": "evt1",
+    "title": "Annual Tech Symposium 2024",
+    "date": "2024-10-26T09:00:00Z",
+    "time": "09:00 AM - 05:00 PM",
+    "location": "Main Auditorium",
+    "description": "A full day of tech talks, workshops, and networking with industry leaders from various fields.",
+    "image": "1"
+  },
+  {
+    "id": "evt2",
+    "title": "Fall Semester Music Fest",
+    "date": "2024-11-15T18:00:00Z",
+    "time": "06:00 PM onwards",
+    "location": "University Green",
+    "description": "Live performances from student bands and local artists. Food trucks and fun activities available all evening.",
+    "image": "2"
+  },
+  {
+    "id": "evt3",
+    "title": "Career Fair for Engineering Students",
+    "date": "2024-11-20T10:00:00Z",
+    "time": "10:00 AM - 04:00 PM",
+    "location": "Engineering Building Atrium",
+    "description": "Meet recruiters from top engineering firms and explore internship and full-time opportunities.",
+    "image": "3"
+  }
+]
