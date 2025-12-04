@@ -42,7 +42,7 @@ const answerQuestionPrompt = ai.definePrompt({
   **Response Format:**
   - Format your answer using Markdown for clarity and structure.
   - Use emojis to highlight key points and add visual interest (e.g., 📌, 🔑, ✔).
-  - Use headings, lists, and bold text where appropriate to make the information easy to digest.
+  - Use **bolded headings** where appropriate to make the information easy to digest.
   - Structure the answer logically, starting with a direct answer and then providing details or a list of points.
 
   **Question:**

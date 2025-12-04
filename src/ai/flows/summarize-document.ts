@@ -40,14 +40,14 @@ const summarizeDocumentPrompt = ai.definePrompt({
 
   **Summary Format:**
 
-  1.  **Main Title:** Start with a relevant emoji followed by a concise, descriptive title for the document.
-  2.  **Introduction:** Provide a brief introductory paragraph explaining the core concepts. Use emojis where appropriate (e.g., 📌).
-  3.  **Key Sections:**
+  - **Main Title:** Start with a single relevant emoji followed by a concise, descriptive title for the document.
+  - **Introduction:** Write a brief introductory paragraph explaining the core concepts. Use emojis where appropriate. You can use bold to highlight key terms.
+  - **Key Sections:**
       *   Use a numbered list for main points (e.g., 1., 2., 3.).
-      *   Each point should have a title with a relevant emoji (e.g., 💧, 🐄, 🌱, 🌡, 🚜).
-      *   Provide a short description for each point.
-      *   Follow up with a bulleted list (using ✔ or similar emojis) to highlight benefits or key features.
-      *   Use **bold** text to emphasize important terms.
+      *   Each point must have a title that starts with an emoji and is formatted in **bold**. (e.g., 💧 **Precision Irrigation**).
+      *   Provide a short, descriptive paragraph for each point.
+      *   Follow up with a bulleted list (using ✔) to highlight benefits or key features. Each bullet point should be a complete, descriptive sentence.
+      *   Use **bold** text to emphasize important terms within paragraphs.
 
   **Example Output Structure:**
 
@@ -55,23 +55,16 @@ const summarizeDocumentPrompt = ai.definePrompt({
   >
   > 📌 **What Is Smart Agriculture?**
   >
-  > Smart Agriculture — also called **Precision Farming** — refers to the use of Internet of Things (IoT) technologies to optimize agricultural operations...
+  > Smart Agriculture, also known as **Precision Farming**, is the innovative application of **Internet of Things (IoT)** technologies to revolutionize farming practices...
   >
   > 🔑 **Key Applications & Benefits**
   >
-  > 💧 **1. Precision Irrigation**
+  > 1.  💧 **Precision Irrigation**
   >
-  > Uses soil moisture sensors + weather data to deliver the right amount of water at the right time.
+  >     IoT-based systems use soil moisture data to optimize water usage, ensuring crops receive the precise amount of water at the ideal time.
   >
-  > ✔ Water conservation
-  > ✔ Automated irrigation based on real-time soil conditions
-  >
-  > 🚜 **2. Smart Farm Equipment**
-  >
-  > Traditional tools become intelligent with automation + connectivity.
-  >
-  > ✔ GPS-powered autonomous tractors for plowing, sowing & harvesting
-  > ✔ IoT-enabled drones for aerial crop surveillance
+  >     ✔ **Water Conservation**: Prevents over-irrigation and significantly reduces water waste.
+  >     ✔ **Automated Control**: Systems intelligently turn irrigation on/off based on real-time soil levels and weather forecasts.
 
   ---
 
