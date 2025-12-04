@@ -9,6 +9,10 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import busSchedule from '@/lib/data/bus-schedule.json';
+import events from '@/lib/data/events.json';
+import faculty from '@/lib/data/faculty.json';
+import timetable from '@/lib/data/timetable.json';
 
 const AnswerUserQueriesInputSchema = z.object({
   query: z.string().describe('The user query about campus information.'),
@@ -26,17 +30,30 @@ export async function answerUserQueriesWithCampusData(input: AnswerUserQueriesIn
 
 const answerUserQueriesWithCampusDataPrompt = ai.definePrompt({
   name: 'answerUserQueriesWithCampusDataPrompt',
-  input: {schema: AnswerUserQueriesInputSchema},
+  input: {schema: z.object({
+    query: AnswerUserQueriesInputSchema.shape.query,
+    context: z.string().describe('The context to use to answer the query.'),
+  })},
   output: {schema: AnswerUserQueriesOutputSchema},
   prompt: `You are a helpful AI chatbot providing information about the campus.
   Use the provided context to answer the user's query.
   If the answer is not available in the context, respond that you don't have the requested information.
 
-  Context: INSERT_RETRIEVED_CONTEXT_HERE
+  Context: {{{context}}}
 
   Query: {{{query}}}
   Answer: `,
 });
+
+function retrieveCampusData(query: string): string {
+  const context = {
+    busSchedule,
+    events,
+    faculty,
+    timetable,
+  };
+  return JSON.stringify(context);
+}
 
 const answerUserQueriesWithCampusDataFlow = ai.defineFlow(
   {
@@ -45,10 +62,12 @@ const answerUserQueriesWithCampusDataFlow = ai.defineFlow(
     outputSchema: AnswerUserQueriesOutputSchema,
   },
   async input => {
-    // TODO: Implement RAG logic here to retrieve relevant context from vector store.
-    // Replace INSERT_RETRIEVED_CONTEXT_HERE in the prompt with the retrieved context.
-    // For now, just return a default answer.
-    const promptResult = await answerUserQueriesWithCampusDataPrompt(input);
+    const context = retrieveCampusData(input.query);
+
+    const promptResult = await answerUserQueriesWithCampusDataPrompt({
+      query: input.query,
+      context: context,
+    });
     return {
       answer: promptResult.output!.answer,
     };
