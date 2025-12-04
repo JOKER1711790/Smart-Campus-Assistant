@@ -8,7 +8,7 @@
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import {z} from 'zod';
 import busSchedule from '@/lib/data/bus-schedule.json';
 import events from '@/lib/data/events.json';
 import faculty from '@/lib/data/faculty.json';

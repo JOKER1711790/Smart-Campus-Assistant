@@ -17,9 +17,10 @@ import {
 import React, { useCallback, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
 import ReactMarkdown from 'react-markdown';
+import { useFile } from '@/hooks/use-file-provider';
 
 export default function FileUpload() {
-  const [file, setFile] = useState<File | null>(null);
+  const { file, setFile, clearFile, setFileDataUri } = useFile();
   const [summary, setSummary] = useState<Omit<AIMessage, 'id'> | null>(null);
   const [isPending, setIsPending] = useState(false);
   const { toast } = useToast();
@@ -32,6 +33,7 @@ export default function FileUpload() {
     reader.readAsDataURL(file);
     reader.onload = async () => {
       const fileDataUri = reader.result as string;
+      setFileDataUri(fileDataUri);
       const result = await getSummary(fileDataUri);
       setSummary(result);
       if (result.type === 'error') {
@@ -63,26 +65,24 @@ export default function FileUpload() {
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    []
+    [setFile]
   );
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
     accept: {
       'application/pdf': ['.pdf'],
-      'application/vnd.openxmlformats-officedocument.wordprocessingml.document': [
-        '.docx',
-      ],
-      'application/vnd.openxmlformats-officedocument.presentationml.presentation': [
-        '.pptx',
-      ],
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document':
+        ['.docx'],
+      'application/vnd.openxmlformats-officedocument.presentationml.presentation':
+        ['.pptx'],
       'text/plain': ['.txt'],
     },
     maxFiles: 1,
   });
 
-  const clearFile = () => {
-    setFile(null);
+  const handleClearFile = () => {
+    clearFile();
     setSummary(null);
   };
 
@@ -120,7 +120,7 @@ export default function FileUpload() {
               <Button
                 size="sm"
                 variant="ghost"
-                onClick={clearFile}
+                onClick={handleClearFile}
                 disabled={isPending}
               >
                 Clear

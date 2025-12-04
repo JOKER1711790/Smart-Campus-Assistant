@@ -12,6 +12,7 @@ import { cn } from '@/lib/utils';
 import { Loader2, Mic, Send, Sparkles, User } from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
+import { useFile } from '@/hooks/use-file-provider';
 
 export default function ChatInterface() {
   const [messages, setMessages] = useState<Message[]>([
@@ -19,14 +20,28 @@ export default function ChatInterface() {
       id: 'welcome',
       type: 'ai',
       content:
-        'Hello! How can I help you today? You can ask me about bus schedules, upcoming events, and more.',
+        "Hello! I'm your Smart Campus Assistant. Upload a document to ask questions about it, or ask me about bus schedules, campus events, and more.",
     },
   ]);
   const [input, setInput] = useState('');
   const [isPending, setIsPending] = useState(false);
+  const { fileDataUri, clearFile } = useFile();
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const { toast } = useToast();
+
+  useEffect(() => {
+    // Clear chat when a new file is uploaded (or cleared)
+    setMessages([
+      {
+        id: 'welcome',
+        type: 'ai',
+        content: fileDataUri
+          ? "I'm ready to answer questions about your document."
+          : "Hello! I'm your Smart Campus Assistant. Upload a document to ask questions about it, or ask me about bus schedules, campus events, and more.",
+      },
+    ]);
+  }, [fileDataUri]);
 
   const scrollToBottom = () => {
     setTimeout(() => {
@@ -59,7 +74,7 @@ export default function ChatInterface() {
     setMessages(prev => [...prev, userMessage]);
     scrollToBottom();
 
-    const aiResponse = await sendMessage(query);
+    const aiResponse = await sendMessage(query, fileDataUri ?? undefined);
 
     const aiMessage: Message = {
       id: crypto.randomUUID(),
@@ -171,7 +186,7 @@ export default function ChatInterface() {
                 size="sm"
                 className="h-auto justify-start py-2 text-left text-xs"
                 onClick={() => handleSendMessage(action.query)}
-                disabled={isPending}
+                disabled={isPending || !!fileDataUri}
               >
                 {action.label}
               </Button>
@@ -191,7 +206,11 @@ export default function ChatInterface() {
                   handleFormSubmit(e);
                 }
               }}
-              placeholder="Ask a question about the campus..."
+              placeholder={
+                fileDataUri
+                  ? 'Ask a question about your document...'
+                  : 'Ask a question about the campus...'
+              }
               className="min-h-12 max-h-48 flex-1 resize-none rounded-2xl bg-card p-3 pr-24 shadow-sm"
               disabled={isPending}
             />
