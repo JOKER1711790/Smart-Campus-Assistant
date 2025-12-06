@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
-import { FileProvider } from '@/hooks/use-file-provider';
 
 export const metadata: Metadata = {
   title: 'Smart Campus Assistant',
@@ -33,10 +32,8 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
-        <FileProvider>
-          {children}
-          <Toaster />
-        </FileProvider>
+        {children}
+        <Toaster />
       </body>
     </html>
   );

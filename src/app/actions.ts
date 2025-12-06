@@ -18,7 +18,7 @@ export async function getSummary(
   }
   try {
     const result = await summarizeDocument({ documentDataUri: fileDataUri });
-    return { type: 'text', content: result.summary };
+    return { type: 'ai', content: result.summary };
   } catch (error) {
     console.error('AI Error:', error);
     return {
@@ -43,10 +43,10 @@ export async function sendMessage(
         documentDataUri,
         question: message,
       });
-      return { type: 'text', content: result.answer };
+      return { type: 'ai', content: result.answer };
     } else {
       const result = await answerUserQueriesWithCampusData({ query: message });
-      return { type: 'text', content: result.answer };
+      return { type: 'ai', content: result.answer };
     }
   } catch (error) {
     console.error('AI Error:', error);

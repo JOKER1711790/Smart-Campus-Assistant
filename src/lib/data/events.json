@@ -1,30 +1,26 @@
-
 [
   {
     "id": "evt1",
-    "title": "Annual Tech Symposium 2024",
+    "name": "Annual Tech Symposium 2024",
     "date": "2024-10-26T09:00:00Z",
-    "time": "09:00 AM - 05:00 PM",
     "location": "Main Auditorium",
     "description": "A full day of tech talks, workshops, and networking with industry leaders from various fields.",
-    "image": "1"
+    "image": "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx0ZWNoJTIwY29uZmVyZW5jZXxlbnwwfHx8fDE3NjQ3Mzc5Mjh8MA&ixlib=rb-4.1.0&q=80&w=1080"
   },
   {
     "id": "evt2",
-    "title": "Fall Semester Music Fest",
+    "name": "Fall Semester Music Fest",
     "date": "2024-11-15T18:00:00Z",
-    "time": "06:00 PM onwards",
     "location": "University Green",
     "description": "Live performances from student bands and local artists. Food trucks and fun activities available all evening.",
-    "image": "2"
+    "image": "https://images.unsplash.com/photo-1658227633934-b589ca17d602?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtdXNpYyUyMGZlc3RpdmFsfGVufDB8fHx8MTc2NDcyNTAzN3ww&ixlib=rb-4.1.0&q=80&w=1080"
   },
   {
     "id": "evt3",
-    "title": "Career Fair for Engineering Students",
+    "name": "Career Fair for Engineering Students",
     "date": "2024-11-20T10:00:00Z",
-    "time": "10:00 AM - 04:00 PM",
     "location": "Engineering Building Atrium",
     "description": "Meet recruiters from top engineering firms and explore internship and full-time opportunities.",
-    "image": "3"
+    "image": "https://images.unsplash.com/photo-1459180129673-eefb56f79b45?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjYXJlZXIlMjBmYWlyfGVufDB8fHx8MTc2NDc2NjcwMXww&ixlib=rb-4.1.0&q=80&w=1080"
   }
 ]
